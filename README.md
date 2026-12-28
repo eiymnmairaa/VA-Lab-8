@@ -17,6 +17,7 @@ This report documents practical work on the Doomsday CTF virtual machine environ
 Kali Linux was used as the attacker machine and the Doomsday virtual machine as the lab target. Checks were carried out inside VirtualBox and kept within the host-only lab network. The figures in this report show the configuration and the reconnaissance and enumeration work completed. 
 
 At this stage, the evidence collected covers host discovery, port scanning, service detection, and web and basic web-security enumeration. No exploitation result, recovered flag, or proof that the Doomsday device was deactivated is included, as that work falls outside the scope of this enumeration-stage report.
+
 ---
 
 ## 2. Lab Objectives
@@ -48,6 +49,7 @@ The main objectives of this practical ware:
 | Target Address | 192.168.56.105 |
 
 The Host-only Adapter was used to keep communication between the virtual machines on a private VirtualBox network. The DHCP server was enabled and configured with the address range shown above. Kali also had a second network interface for its normal NAT connection, while the host-only interface was used for communication with the lab machine. 
+
 ---
 
 ## 4. Tools Used
@@ -122,6 +124,7 @@ nmap -sV -sC -p 22,80,110,30109 192.168.56.105
 |30109/tcp | Open | Unidentified by Nmap - replies Verison Out Of Date (sic) to generic probes; service fingerprint submitted to Nmap but not matched to any known signature |
 
 Nmap’s own output noted that the services on ports 110 and 30109 were unrecognized despite returning data, meaning both ports are active and responsive but do not match any service Nmap’s database can identify by signature alone. Port 30109 in particular appears to be a custom, non-standard service, given its unusual canned reply and the apparent typo in the banner text.
+
 ---
 
 ## 8. Web Server Enumeration
@@ -152,6 +155,7 @@ The /login/ portal displayed a simple HTML form (Username and Password fields po
 ![Figure 8](evidence/figure 8.png)
 *Figure 8. The /login/ portal form.* 
 *Figure 9. The phpMyAdmin login page, showing the disclosed version string.* 
+
 ---
 
 ## 9. Basic Web Security Checks
@@ -184,6 +188,7 @@ nikto -h http://192.168.56.105
 
 ![Figure 10](evidence/figure 10.png)
 *Figure 11. Nikto scan output.* 
+
 ---
 
 ## 10. Findings and Initial Analysis
