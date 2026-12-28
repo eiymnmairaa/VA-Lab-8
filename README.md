@@ -77,7 +77,8 @@ After starting the virtual machines, the attacker machine’s network interfaces
 ip a
 ```
 
-![Figure 1](evidence.zip/figure 1.png)
+<img width="789" height="403" alt="image" src="https://github.com/user-attachments/assets/56dd9f29-d743-48ed-a820-dc319afe6294" />
+
 *Figure 1. VirtualBox Host-only Network and DHCP server configuration.*
 *Figure 2. Output of ip a showing the Kali host-only interface address.* 
 
