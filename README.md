@@ -78,8 +78,8 @@ ip a
 ```
 
 <img width="789" height="403" alt="image" src="https://github.com/user-attachments/assets/56dd9f29-d743-48ed-a820-dc319afe6294" />
-
 *Figure 1. VirtualBox Host-only Network and DHCP server configuration.*
+
 *Figure 2. Output of ip a showing the Kali host-only interface address.* 
 
 ---
@@ -93,7 +93,7 @@ ping -c 4 192.168.56.105
 ```
 The target responded successfully, with 0 percent packet loss and roughly 1-2ms latency, confirming it was live and reachable over the host-only network. 
 
-![Figure 2](evidence/figure 2.png)
+<img width="592" height="194" alt="image" src="https://github.com/user-attachments/assets/4a0664f3-7d9b-419d-bc29-d8da2414b876" />
 *Figure 3. Successful ping response from the target host.*
 
 ---
@@ -111,11 +111,13 @@ Four open ports were identified: 22, 80, 110 and 30109. A follow-up scan added s
 ```bash
 nmap -sV -sC -p 22,80,110,30109 192.168.56.105
 ```
-![Figure 3](evidence/figure 3.png)
+<img width="352" height="127" alt="figure 3" src="https://github.com/user-attachments/assets/04b0564e-5760-4bbb-852c-5f17efbaa8c4" />
 *Figure 4. Full-range Nmap port scan showing the four open ports.*
 
-![Figure 4](evidence/figure 4.png)
-![Figure 5](evidence/figure 5.png)
+
+<img width="379" height="314" alt="figure 4" src="https://github.com/user-attachments/assets/696f747c-c262-4054-b627-751a0e38a9ed" />
+
+<img width="384" height="114" alt="figure 5" src="https://github.com/user-attachments/assets/6033f902-e362-42b2-82e3-64e4627b3d40" />
 *Figure 5. Nmap service and version detection output.* 
 
 |Port |State |Service / information observed |
@@ -132,7 +134,7 @@ Nmap’s own output noted that the services on ports 110 and 30109 were unrecogn
 
 The web application on port 80 was reached via curl -i and a browser. The home page displayed a countdown screen headed Time until Doomsday Device is activated, with the title The Stheno Corporation, matching Nmap’s http-title fingerprint. Reviewing the page source showed the countdown logic was entirely client-side JavaScript (a file at resources/countdown.js reading a hidden, initially empty input field), with no server-side endpoint behind the display.
 
-![Figure 6](evidence/figure 6.png)
+<img width="401" height="249" alt="figure 6" src="https://github.com/user-attachments/assets/2256ba50-bffb-483c-8cc8-06f3a25cf8ae" />
 *Figure 6. The Doomsday countdown web page as displayed in the browser.* 
 
 Directory and file enumeration was then run with gobuster, using gobuster dir -u http://192.168.56.105/ -w /usr/share/wordlists/dirb/common.txt -x php,txt,html. 
@@ -142,7 +144,7 @@ gobuster dir -u http://192.168.56.105/ -w /usr/share/wordlists/dirb/common.txt -
 ```
 The scan reported several paths of interest, in addition to standard Apache 403 responses for .htaccess and .htpasswd variants: 
 
-![Figure 7](evidence/figure 7.png)
+<img width="512" height="206" alt="figure 7" src="https://github.com/user-attachments/assets/1d44b54d-be15-47db-8eab-fcae6e5a68bf" />
 *Figure 7. gobuster directory enumeration results.*
 
 - /login/ - a custom login portal, with a username/password form posting to index.php 
@@ -153,8 +155,9 @@ The scan reported several paths of interest, in addition to standard Apache 403 
 
 The /login/ portal displayed a simple HTML form (Username and Password fields posting to index.php) with no visible hints in its source, and returned a generic Username/Password Does not exist message on an unauthenticated request. The /phpmyadmin/ page returned a standard phpMyAdmin login screen; its page source disclosed the exact version string PMA_VERSION 4.6.6deb4, which is useful for later checking against known advisories for that version line, though no such check was carried out as part of this enumeration-stage work.
 
-![Figure 8](evidence/figure 8.png)
+<img width="520" height="335" alt="figure 8" src="https://github.com/user-attachments/assets/3cb7371c-8a56-42a2-befc-30c563c22f74" />
 *Figure 8. The /login/ portal form.* 
+
 *Figure 9. The phpMyAdmin login page, showing the disclosed version string.* 
 
 ---
@@ -166,7 +169,7 @@ WhatWeb was run against the web server to collect basic fingerprinting informati
 ```bash
 whatweb http://192.168.56.105
 ```
-![Figure 9](evidence/figure 9.png)
+<img width="363" height="82" alt="figure 9" src="https://github.com/user-attachments/assets/f33b0b1b-4eb6-4bca-af1b-80da83617234" />
 *Figure 10. WhatWeb output.* 
 
 
@@ -187,7 +190,7 @@ nikto -h http://192.168.56.105
 |7 | /phpmyadmin/ directory confirmed | 
 |8 | Server returns a valid response to junk HTTP methods, which may cause false positives in other tools |
 
-![Figure 10](evidence/figure 10.png)
+<img width="437" height="238" alt="figure 10" src="https://github.com/user-attachments/assets/84134399-8e44-4750-984c-dcbd5228861e" />
 *Figure 11. Nikto scan output.* 
 
 ---
