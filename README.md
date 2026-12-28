@@ -125,6 +125,7 @@ nmap -sV -sC -p 22,80,110,30109 192.168.56.105
 *Figure 5. Nmap service and version detection output.* 
 
 |Port |State |Service / information observed |
+|---|---|---|
 |22/tcp | Open | SSH - OpenSSH 7.9p1 Debian 10+deb10u1 | 
 |80/tcp | Open | HTTP - Apache httpd 2.4.38 Debian; page title The Stheno Corporation |
 |110/tcp | Open | POP3 - responds +OK POP3 server ready; Nmap could not fully identify the exact implementation |
